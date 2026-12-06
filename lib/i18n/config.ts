@@ -1,5 +1,5 @@
 // Langues du site. Le français est à la racine (/…), l'allemand sous /de/…, l'anglais sous /en/….
-// Techniquement toutes les pages vivent sous app/[lang]/ ; proxy.ts réécrit /… vers /fr/… sans changer l'adresse.
+// Techniquement toutes les pages vivent sous app/[lang]/ ; next.config.ts réécrit /… vers /fr/… sans changer l'adresse.
 
 export const LOCALES = ['fr', 'de', 'en'] as const;
 export type Lang = (typeof LOCALES)[number];

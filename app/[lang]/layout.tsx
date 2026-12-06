@@ -6,6 +6,7 @@ import Header from '@/components/Header';
 import EnregistrerApp from '@/components/EnregistrerApp';
 import FondBanderoles from '@/components/FondBanderoles';
 import Footer from '@/components/Footer';
+import RetenirLangue from '@/components/RetenirLangue';
 import { SITE } from '@/lib/site';
 import { LOCALES, OG_LOCALE, alternatesFor, getDict, isLang, localePath } from '@/lib/i18n';
 import { langParam } from '@/lib/i18n/params';
@@ -72,6 +73,7 @@ export default async function RootLayout({ children, params }: Readonly<{ childr
         <Footer lang={lang} />
         <Analytics />
         <EnregistrerApp />
+        <RetenirLangue lang={lang} />
       </body>
     </html>
   );

@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import Logo from '@/components/Logo';
 import Flag from '@/components/Flag';
 import { LANG_NAME, LOCALES, getDict, localePath, stripLocale, type Lang } from '@/lib/i18n';
+import { retenirLangue } from '@/components/RetenirLangue';
 
 export default function Header({ lang }: { lang: Lang }) {
   const [open, setOpen] = useState(false);
@@ -38,14 +39,17 @@ export default function Header({ lang }: { lang: Lang }) {
     <ul className="flex items-center gap-0.5 text-xs font-semibold" aria-label={t.nav.language}>
       {LOCALES.map((l) => (
         <li key={l}>
-          {/* Lien classique (pas de navigation interne) : la page est rechargée et le choix retenu par ?l=… */}
+          {/* Lien classique (pas de navigation interne) : le choix est retenu dans le cookie, puis la page est rechargée. */}
           <a
-            href={`${localePath(l, path)}?l=${l}`}
+            href={localePath(l, path)}
             hrefLang={l}
             lang={l}
             title={LANG_NAME[l]}
             aria-current={l === lang ? 'true' : undefined}
-            onClick={() => setOpen(false)}
+            onClick={() => {
+              retenirLangue(l);
+              setOpen(false);
+            }}
             className={`flex items-center gap-1.5 rounded px-1.5 py-1 uppercase ${
               clair
                 ? l === lang ? 'bg-white/20 text-white' : 'text-white/75 hover:text-white'
